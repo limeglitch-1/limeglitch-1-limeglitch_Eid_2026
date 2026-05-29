@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>أخواتي في العيد</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;900&family=Changa:wght@700;800&family=Tajawal:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #f5c842;
+    --gold2: #e8a020;
+    --dark: #0a0a12;
+    --card-bg: #12121f;
+    --accent: #ff6b35;
+    --soft: #1e1e32;
+    --success: #2ecc71;
+  }
+  
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--dark);
+    font-family: 'Cairo', sans-serif;
+    color: #fff;
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+    padding-top: 70px; 
+  }
+
+  /* الخلفية الجديدة: نجوم مضيئة ومتلألئة بأحجام مختلفة بدلاً من النقاط */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: 
+      radial-gradient(1px 1px at 20px 30px, #fff, rgba(0,0,0,0)),
+      radial-gradient(1.5px 1.5px at 40px 70px, var(--gold), rgba(0,0,0,0)),
+      radial-gradient(1px 1px at 50px 160px, #fff, rgba(0,0,0,0)),
+      radial-gradient(2px 2px at 80px 120px, rgba(255,255,255,0.7), rgba(0,0,0,0)),
+      radial-gradient(1.5px 1.5px at 110px 40px, var(--gold), rgba(0,0,0,0)),
+      radial-gradient(1px 1px at 150px 90px, #fff, rgba(0,0,0,0)),
+      radial-gradient(2px 2px at 190px 150px, rgba(245,200,66,0.5), rgba(0,0,0,0));
+    background-size: 200px 200px;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.8;
+  }
+
+  /* الشريط العلوي الثابت المنظم بدون روابط */
+  .tg-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 90;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 14px 20px;
+    background: linear-gradient(135deg, rgba(18, 18, 31, 0.95), rgba(10, 10, 18, 0.95));
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 2px solid rgba(245, 200, 66, 0.3);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+  }
+
+  .tg-text {
+    color: var(--gold);
+    font-size: clamp(1rem, 4.5vw, 1.2rem);
+    font-weight: 800;
+    font-family: 'Tajawal', sans-serif;
+    letter-spacing: 0.02em;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    user-select: none;
+  }
+
+  .tg-logo {
+    width: 32px;
+    height: 32px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 2px solid var(--gold);
+    background: #1a1a2e;
+    box-shadow: 0 0 8px rgba(245, 200, 66, 0.2);
+  }
+
+  /* Hero */
+  .hero {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    padding: clamp(30px, 8vw, 56px) 15px 24px;
+  }
+
+  .hero-emoji {
+    font-size: clamp(2rem, 8vw, 3rem);
+    display: block;
+    animation: float 3s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+
+  .hero-title {
+    font-family: 'Changa', sans-serif;
+    font-size: clamp(1.6rem, 6.5vw, 3rem);
+    font-weight: 800;
+    background: linear-gradient(135deg, var(--gold), var(--accent), var(--gold2));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1.4;
+    margin-top: 12px;
+  }
+
+  .hero-sub {
+    font-size: clamp(1.1rem, 5vw, 1.3rem);
+    color: var(--gold);
+    margin-top: 8px;
+    font-weight: 800;
+    font-family: 'Tajawal', sans-serif;
+  }
+
+  /* Decorative line */
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    max-width: 300px;
+    margin: 16px auto 24px;
+    padding: 0 20px;
+  }
+
+  .divider span { flex: 1; height: 1px; background: linear-gradient(to right, transparent, rgba(245,200,66,0.4), transparent); }
+  
+  .divider em { 
+    font-style: normal; 
+    font-size: 1.4rem; 
+    line-height: 1;
+    filter: drop-shadow(0 0 4px rgba(245,200,66,0.3));
+  }
+
+  /* حاوي موحد للشبكة */
+  .main-container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 10px 16px 40px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .section-title {
+    font-family: 'Changa', sans-serif;
+    font-size: 1.4rem;
+    color: var(--gold);
+    margin-bottom: 20px;
+    border-bottom: 2px solid rgba(245,200,66,0.2);
+    padding-bottom: 8px;
+    text-align: center;
+  }
+
+  /* Responsive Grid */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 12px;
+  }
+
+  @media (max-width: 360px) {
+    .grid {
+      grid-template-columns: repeat(auto-fill, minmax(115px, 1fr));
+      gap: 8px;
+    }
+  }
+
+  .card {
+    background: var(--card-bg);
+    border: 1px solid rgba(245,200,66,0.18);
+    border-radius: 14px;
+    padding: clamp(10px, 3vw, 14px) clamp(10px, 4vw, 16px);
+    font-size: clamp(0.85rem, 3.5vw, 1rem);
+    font-weight: 700;
+    font-family: 'Tajawal', sans-serif;
+    color: #fff;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
+    animation: cardIn 0.4s ease both;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 52px;
+    user-select: none;
+  }
+
+  .card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(245,200,66,0.06), transparent);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .card:hover {
+    transform: translateY(-4px) scale(1.03);
+    border-color: rgba(245,200,66,0.55);
+    box-shadow: 0 8px 30px rgba(245,200,66,0.12);
+  }
+
+  .card:hover::before { opacity: 1; }
+
+  /* تصميم زر الإضافة الاحترافي */
+  .card.add-self {
+    background: linear-gradient(135deg, #0d2318, var(--card-bg));
+    border: 2px dashed rgba(46, 204, 113, 0.4);
+    color: var(--success);
+    gap: 6px;
+    transition: all 0.3s ease;
+  }
+
+  .card.add-self span.plus-icon {
+    font-size: 1.3rem;
+    font-weight: 900;
+    display: inline-block;
+    transition: transform 0.3s ease;
+  }
+
+  .card.add-self:hover {
+    border-color: var(--success);
+    box-shadow: 0 8px 30px rgba(46, 204, 113, 0.2);
+    color: #fff;
+    background: linear-gradient(135deg, #143524, #12121f);
+  }
+
+  .card.add-self:hover span.plus-icon {
+    transform: rotate(90deg) scale(1.2);
+  }
+
+  @keyframes cardIn {
+    from { opacity: 0; transform: translateY(15px) scale(0.96); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  /* --- النافذة المنبثقة للصور (Modal) --- */
+  .image-popup {
+    position: fixed;
+    inset: 0;
+    background: rgba(10, 10, 18, 0.85);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+    padding: 20px;
+  }
+
+  .image-popup.active {
+    opacity: 1;
+    pointer-events: all;
+  }
+
+  .popup-content {
+    background: #12121f;
+    border: 2px solid var(--gold);
+    box-shadow: 0 10px 40px rgba(245,200,66,0.2);
+    border-radius: 20px;
+    padding: 16px;
+    max-width: 320px;
+    width: 100%;
+    text-align: center;
+    position: relative;
+    transform: scale(0.8);
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .image-popup.active .popup-content {
+    transform: scale(1);
+  }
+
+  .popup-img {
+    width: 100%;
+    height: auto;
+    max-height: 300px;
+    object-fit: cover;
+    border-radius: 12px;
+    background: #1a1a2e;
+    margin-bottom: 12px;
+    border: 1px solid rgba(255,255,255,0.1);
+  }
+
+  .popup-name {
+    font-family: 'Tajawal', sans-serif;
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: #fff;
+    margin-bottom: 14px;
+  }
+
+  .popup-close {
+    background: linear-gradient(135deg, var(--gold), var(--gold2));
+    color: #0a0a12;
+    border: none;
+    padding: 8px 24px;
+    border-radius: 30px;
+    font-family: 'Cairo', sans-serif;
+    font-weight: 700;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .popup-close:hover {
+    transform: scale(1.05);
+    box-shadow: 0 4px 15px rgba(245,200,66,0.3);
+  }
+
+  /* Footer note */
+  .footer-note {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    padding: 20px 20px 40px;
+    font-size: clamp(0.95rem, 4vw, 1.1rem);
+    font-weight: 700;
+    font-family: 'Tajawal', sans-serif;
+    color: rgba(255,255,255,0.75);
+    background: linear-gradient(to top, rgba(245,200,66,0.05), transparent);
+  }
+
+  /* حاوي الأشكال المتطايرة للأعلى (القلوب والرموز مستمرة كما هي) */
+  .hearts {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    pointer-events: none;
+    z-index: 1; 
+    overflow: hidden;
+    height: 100vh;
+  }
+
+  .heart {
+    position: absolute;
+    bottom: -40px;
+    animation: rise linear infinite;
+    user-select: none;
+  }
+
+  @keyframes rise {
+    0%   { transform: translateY(0) rotate(0deg); opacity: 0.6; }
+    100% { transform: translateY(-115vh) rotate(45deg); opacity: 0; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hearts" id="hearts"></div>
+
+<div class="tg-bar">
+    <img src="" alt="Logo" class="tg-logo" id="mainLogo">
+    <span class="tg-text">إخوة وأصدقاء Lime Glitch 🍋‍🟩</span>
+</div>
+
+<div class="hero">
+  <span class="hero-emoji">🌙✨</span>
+  <h1 class="hero-title">أخواتي اللي طلعت بيهم في العيد</h1>
+  <p class="hero-sub">2026</p>
+</div>
+
+<div class="divider">
+  <span></span><em>🕋</em><span></span>
+</div>
+
+<div class="main-container">
+  <h2 class="section-title">My Brothers 🌟</h2>
+  
+  <div class="grid">
+    <div class="card" data-id="1">Black Evil</div>
+    <div class="card" data-id="2">Mezoo</div>
+    <div class="card" data-id="3">DR. Nitros</div>
+    <div class="card" data-id="4">AGAMAWE</div>
+    <div class="card" data-id="5">ZERO</div>
+    <div class="card" data-id="6">مالك اسكتشوير</div>
+    <div class="card" data-id="7">ABN lime</div>
+    <div class="card" data-id="8">احمد العقرب</div>
+    <div class="card" data-id="9">حمو التركي</div>
+    <div class="card" data-id="10">ميدو المشاكس</div>
+    <div class="card" data-id="11">Mailor Abaddon</div>
+    <div class="card" data-id="12">كلبوش بودا ابادون</div>
+    <div class="card" data-id="13">البرازيلي ابادون</div>
+    <div class="card" data-id="14">كريستوفر ابادون</div>
+    <div class="card" data-id="15">جو اليوتيوبر</div>
+    <div class="card" data-id="16">LAVA ECLIPSE</div>
+    <div class="card" data-id="17">ZAEM TEAM ECLIPSE</div>
+    <div class="card" data-id="18">FRAON ALHAKEM</div>
+    <div class="card" data-id="19">DARK STORM</div>
+    <div class="card" data-id="20">الالماني الحاكم</div>
+    <div class="card" data-id="21">كارفة</div>
+    <div class="card" data-id="22">جوبتر</div>
+    <div class="card" data-id="23">ميدو غشيم البحيرة</div>
+    <div class="card" data-id="24">MAHAMMAD</div>
+    <div class="card" data-id="25">سلوان</div>
+    <div class="card" data-id="26">Black Lego</div>
+    <div class="card" data-id="27">زياد الجنيرال</div>
+    <div class="card" data-id="28">Glitch Dark</div>
+        <div class="card" data-id="29">𝐇𝐀𝐂𝐊𝐄𝐑 𝐇𝐀𝐌𝐎𝐔𝐃𝐈</div>
+        <div class="card" data-id="30">مافيا</div>
+
+    <a href="http://t.me/limeglitch_AYTLGlFbot" target="_blank" style="text-decoration: none;" class="card add-self">
+      <span class="plus-icon">+</span> أضف نفسك
+    </a>
+  </div>
+</div>
+
+<div class="image-popup" id="imagePopup">
+  <div class="popup-content">
+    <img src="" alt="صورة الشخص" class="popup-img" id="popupImg">
+    <div class="popup-name" id="popupName">اسم الشخص</div>
+    <button class="popup-close" id="popupClose">إغلاق</button>
+  </div>
+</div>
+
+<div class="footer-note">
+  معلش بقا لو نسيت حد 😂❤️
+</div>
+
+<script>
+  const heartsContainer = document.getElementById('hearts');
+  const emojis = ['❤️','🤍','🖤','✨','🌙','⭐','😂'];
+  
+  for (let i = 0; i < 25; i++) {
+    const span = document.createElement('span');
+    span.className = 'heart';
+    span.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+    span.style.left = (Math.random() * 95) + 'vw';
+    span.style.fontSize = (1.0 + Math.random() * 0.8) + 'rem';
+    span.style.animationDuration = (6 + Math.random() * 8) + 's';
+    span.style.animationDelay = (Math.random() * 6) + 's';
+    heartsContainer.appendChild(span);
+  }
+
+  const cards = document.querySelectorAll('.grid .card');
+  cards.forEach((card, index) => {
+    card.style.animationDelay = `${index * 0.02}s`;
+  });
+
+  const mainLogo = document.getElementById('mainLogo');
+  const logoExtensions = ['png', 'jpg', 'jpeg', 'webp', 'gif'];
+  let logoExtIndex = 0;
+
+  function tryLoadLogo() {
+    if (logoExtIndex < logoExtensions.length) {
+      const testLogoSrc = `logo.${logoExtensions[logoExtIndex]}`;
+      const logoTester = new Image();
+      logoTester.onload = function() { mainLogo.src = testLogoSrc; };
+      logoTester.onerror = function() { logoExtIndex++; tryLoadLogo(); };
+      logoTester.src = testLogoSrc;
+    } else {
+      mainLogo.src = `logo.png`;
+    }
+  }
+  tryLoadLogo();
+
+  const popup = document.getElementById('imagePopup');
+  const popupImg = document.getElementById('popupImg');
+  const popupName = document.getElementById('popupName');
+  const popupClose = document.getElementById('popupClose');
+
+  cards.forEach(card => {
+    if(!card.classList.contains('add-self')) {
+      card.addEventListener('click', () => {
+        const id = card.getAttribute('data-id');
+        const personName = card.textContent;
+        
+        popupName.textContent = personName;
+        
+        const extensions = ['png', 'jpg', 'jpeg', 'webp', 'gif'];
+        let extIndex = 0;
+
+        function tryLoadImage() {
+          if (extIndex < extensions.length) {
+            const testSrc = `icon_${id}.${extensions[extIndex]}`;
+            const imgTester = new Image();
+            
+            imgTester.onload = function() { 
+              popupImg.src = testSrc; 
+            };
+            imgTester.onerror = function() { 
+              extIndex++; 
+              tryLoadImage(); 
+            };
+            imgTester.src = testSrc;
+          } else {
+            popupImg.src = `icon_${id}.png`;
+          }
+        }
+
+        popup.classList.add('active');
+        tryLoadImage();
+      });
+    }
+  });
+
+  popupClose.addEventListener('click', () => { popup.classList.remove('active'); });
+  popup.addEventListener('click', (e) => { if (e.target === popup) { popup.classList.remove('active'); } });
+</script>
+</body>
+</html>
